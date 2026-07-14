@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.quizapp.ui.QuestionsActivity
+import com.example.quizapp.utils.Constants
 
 class MainActivity : AppCompatActivity() {
 
@@ -40,8 +41,9 @@ class MainActivity : AppCompatActivity() {
             if (editTextName.text.isNotEmpty()) {
 
                 val intent = Intent(this, QuestionsActivity::class.java)
+                intent.putExtra(Constants.USER_NAME, editTextName.text.toString())
                 startActivity(intent)
-
+                finish()
 
             } else {
 
